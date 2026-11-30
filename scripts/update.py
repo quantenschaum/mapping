@@ -278,12 +278,14 @@ def load_bsh(filename, kind):
 
     daymarks = group_by(
         filter(
-            lambda f: is_something(f["properties"])
-            and (
-                "Daymark" in f["id"]
-                or ("Equipment" in f["id"] and "catrtb" in str(f))
-                or ("Facility" in f["id"] and "feat" in kind)
-                or ("Feature" in f["id"] and "faci" in kind)
+            lambda f: (
+                is_something(f["properties"])
+                and (
+                    "Daymark" in f["id"]
+                    or ("Equipment" in f["id"] and "catrtb" in str(f))
+                    or ("Facility" in f["id"] and "feat" in kind)
+                    or ("Feature" in f["id"] and "faci" in kind)
+                )
             ),
             data,
         ),
@@ -700,8 +702,10 @@ def update_osm(
     data = (
         list(
             filter(
-                lambda p: bounds["minlat"] <= p["ll"][0] <= bounds["maxlat"]
-                and bounds["minlon"] <= p["ll"][1] <= bounds["maxlon"],
+                lambda p: (
+                    bounds["minlat"] <= p["ll"][0] <= bounds["maxlat"]
+                    and bounds["minlon"] <= p["ll"][1] <= bounds["maxlon"]
+                ),
                 points,
             )
         )
@@ -748,8 +752,10 @@ def update_osm(
         if not p and name:
             p = list(
                 filter(
-                    lambda e: distance(ll, e["ll"]) <= n_dist
-                    and str_equals(name, e.get("seamark:name")),
+                    lambda e: (
+                        distance(ll, e["ll"]) <= n_dist
+                        and str_equals(name, e.get("seamark:name"))
+                    ),
                     data,
                 )
             )
@@ -961,7 +967,7 @@ def main():
     if all(s in mode for s in ("rws", "buoy")):
         seamark_type = "buoy_.*"
         data = load_rws_buoys(datafile, args.skip_errors)
-    if all(s in mode for s in ("rws", "beac")):
+    elif all(s in mode for s in ("rws", "beac")):
         seamark_type = "beacon_.*"
         data = load_rws_beacons(datafile, args.skip_errors)
     elif all(s in mode for s in ("marre",)):
