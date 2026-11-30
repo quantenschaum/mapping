@@ -101,7 +101,7 @@ split: $(SRC)
 	rm $@/BOY*.json $@/BCN*.json
 	[[ -f $@/M_COVR.json ]] && \
 		mapshaper $@/M_COVR.json -filter 'CATCOV==1' -o force $@/M_COVR.json || \
-		mapshaper $@/M_NSYS.json -filter 'ORIENT==null' -o $@/M_COVR.json
+		mapshaper $@/M_NSYS.json -filter 'ORIENT==null && uband>0' -o $@/M_COVR.json
 	mapshaper $@/M_COVR.json -each 'cell=chart' -o force $@/M_COVR.json
 	# mapshaper $@/DEPARE.json -each 'areatype=DRVAL1>=10?10:DRVAL1>=5?5:DRVAL1>=2?2:DRVAL1>=0?0:-1' -filter-fields uband,areatype,DRVAL1,DRVAL2 -each 'area=this.area/1e6' -o force $@/DEPARE.json
 	mapshaper $@/DEPARE.json -each 'areatype=DRVAL1>=9.1?10:DRVAL1>=5?5:DRVAL1>=1.8?2:DRVAL1>=0?0:-1' -dissolve allow-overlaps uband,areatype calc='DRVAL1=min(DRVAL1), DRVAL2=max(DRVAL2)' -explode -each 'area=this.area/1e6' -o force $@/DEPARE.json
@@ -270,7 +270,6 @@ depth-de: merged
 	# ogr2ogr $@/$@.gpkg $@/SOUNDG.json -append
 	parallel $(BAR) ogr2osm {} -o {.}.osm ::: $@/*.json
 	cd .. && make depth-de.depth.obf
-
 
 depth-nl: rws
 	rm -rf $@ && mkdir -p $@
