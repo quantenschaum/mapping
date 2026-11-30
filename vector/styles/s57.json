@@ -59,7 +59,11 @@
       ],
       "layout": {
         "visibility": "visible",
-        "fill-sort-key": ["*", -1, ["coalesce", ["get", "area"], 0]]
+        "fill-sort-key": [
+          "+",
+          ["*", 1e6, ["get", "uband"]],
+          ["*", -1, ["coalesce", ["get", "area"], 0]]
+        ]
       },
       "paint": {
         "fill-color": [
