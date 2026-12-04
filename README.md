@@ -77,5 +77,5 @@ Die Einzellotungen wurden mangels Verfügbarkeit nicht aktualisiert, es kann als
 | 44/2026 |     ✓      |       ✓       |
 | 45/2026 |     ✓      |       ✓       |
 | 46/2026 |     ✓      |       ✓       |
-| 47/2026 |     ✓      |               |
-| 48/2026 |     ✓      |               |
+| 47/2026 |     ✓      |       ✓       |
+| 48/2026 |     ✓      |       ✓       |
