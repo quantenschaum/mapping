@@ -79,3 +79,4 @@ Die Einzellotungen wurden mangels Verfügbarkeit nicht aktualisiert, es kann als
 | 46/2026 |     ✓      |       ✓       |
 | 47/2026 |     ✓      |       ✓       |
 | 48/2026 |     ✓      |       ✓       |
+| 49/2026 |     ✓      |       ✓       |
