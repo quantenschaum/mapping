@@ -104,7 +104,9 @@ split: $(SRC)
 		mapshaper $@/M_NSYS.json -filter 'ORIENT==null && uband>0' -o $@/M_COVR.json
 	mapshaper $@/M_COVR.json -each 'cell=chart' -o force $@/M_COVR.json
 	# mapshaper $@/DEPARE.json -each 'areatype=DRVAL1>=10?10:DRVAL1>=5?5:DRVAL1>=2?2:DRVAL1>=0?0:-1' -filter-fields uband,areatype,DRVAL1,DRVAL2 -each 'area=this.area/1e6' -o force $@/DEPARE.json
-	mapshaper $@/DEPARE.json -each 'areatype=DRVAL1>=9.1?10:DRVAL1>=5?5:DRVAL1>=1.8?2:DRVAL1>=0?0:-1' -dissolve allow-overlaps uband,areatype calc='DRVAL1=min(DRVAL1), DRVAL2=max(DRVAL2)' -explode -each 'area=this.area/1e6' -o force $@/DEPARE.json
+	mapshaper $@/DEPARE.json -each 'hd=typeof chart=="string" && chart.startsWith("DE6H")' -o force $@/DEPARE.json
+	mapshaper $@/DEPCNT.json -each 'hd=typeof chart=="string" && chart.startsWith("DE6H")' -o force $@/DEPCNT.json
+	mapshaper $@/DEPARE.json -each 'areatype=DRVAL1>=9.1?10:DRVAL1>=5?5:DRVAL1>=1.8?2:DRVAL1>=0?0:-1' -dissolve allow-overlaps uband,areatype,hd calc='DRVAL1=min(DRVAL1), DRVAL2=max(DRVAL2)' -explode -each 'area=this.area/1e6' -o force $@/DEPARE.json
 	# mapshaper $@/SOUNDG.json -each 'VALSOU=DEPTH' -o force $@/SOUNDG.json || true
 	# mapshaper $@/SOUNDG.json -each 'VALSOU=DEPTH' -filter-fields uband,VALSOU -o force $@/SOUNDG.json || true
 	mapshaper $@/SOUNDG.json -each 'VALSOU=DEPTH' -dissolve group-points uband,VALSOU -o force $@/SOUNDG.json || true

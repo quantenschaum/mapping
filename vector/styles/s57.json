@@ -55,13 +55,15 @@
       "filter": [
         "all",
         ["==", ["geometry-type"], "Polygon"],
-        ["any", ["has", "DRVAL1"], ["has", "DRVAL2"]]
+        ["any", ["has", "DRVAL1"], ["has", "DRVAL2"]],
+        ["==", ["coalesce", ["get", "hd"], false], false]
       ],
       "layout": {
         "visibility": "visible",
         "fill-sort-key": [
           "+",
-          ["*", 1e6, ["get", "uband"]],
+          ["case", ["get", "hd"], 10000000, 0],
+          ["*", 1000000, ["get", "uband"]],
           ["*", -1, ["coalesce", ["get", "area"], 0]]
         ]
       },
@@ -114,7 +116,8 @@
           ],
           1.6,
           1
-        ]
+        ],
+        "line-opacity": ["case", ["coalesce", ["get", "hd"], false], 0.3, 1]
       }
     },
     {
@@ -3406,7 +3409,8 @@
       "paint": {
         "text-color": "#444",
         "text-halo-width": 1,
-        "text-halo-color": "white"
+        "text-halo-color": "white",
+        "text-opacity": ["case", ["coalesce", ["get", "hd"], false], 0.3, 1]
       }
     },
     {
