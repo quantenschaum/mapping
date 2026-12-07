@@ -25,7 +25,7 @@ Hier vind je voorgecompileerde kaarten om te downloaden in verschillende formate
     
 ??? info "Licentie"    
     - De downloadbare bestanden op deze pagina zijn gelicenseerd onder [CC0](https://creativecommons.org/publicdomain/zero/1.0/).
-    - De code van dit project die wordt gebruikt om de kaarten en andere gegevens te genereren is gelicenseerd onder [GPL](https://www.gnu.org/licenses/gpl-3.0.de.html).
+    - De code van dit project die wordt gebruikt om de kaarten en andere gegevens te genereren is gelicenseerd onder [AGPL](https://www.gnu.org/licenses/agpl-3.0.html).
 
 ??? note "Gegevensbronnen"    
     De kaarten van dit project zijn gebaseerd op gegevens van

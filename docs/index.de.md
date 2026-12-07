@@ -25,7 +25,7 @@ Hier finden Sie vorkompilierte Karten zum Herunterladen in verschiedenen Formate
 
 ??? info "Lizenzen"    
     - Die herunterladbaren Dateien auf dieser Seite sind lizenziert unter [CC0](https://creativecommons.org/publicdomain/zero/1.0/).
-    - Der Code dieses Projekts, der zur Erstellung der Karten und anderer Daten verwendet wird, ist lizenziert unter [GPL](https://www.gnu.org/licenses/gpl-3.0.de.html).
+    - Der Code dieses Projekts, der zur Erstellung der Karten und anderer Daten verwendet wird, ist lizenziert unter [AGPL](https://www.gnu.org/licenses/agpl-3.0.html).
 
 ??? note "Datenquellen"
     Die im Rahmen dieses Projekts erstellten Karten beruhen auf Daten von

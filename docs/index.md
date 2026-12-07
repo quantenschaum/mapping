@@ -25,7 +25,7 @@ Here you find precompiled charts for download in various formats usable in diffe
 
 ??? info "License"    
     - The downloadable files on this page are licensed under [CC0](https://creativecommons.org/publicdomain/zero/1.0/).
-    - The code of this project used to generate the charts an other data is licensed under [GPL](https://www.gnu.org/licenses/gpl-3.0.de.html).
+    - The code of this project used to generate the charts an other data is licensed under [AGPL](https://www.gnu.org/licenses/agpl-3.0.html).
 
 ??? note "Data Sources"
     The charts provided by this project are based on data by
