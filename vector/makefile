@@ -10,17 +10,17 @@ BAR=$(shell test -t 0 && echo --bar || true)
 # https://docs.teledynecaris.com/s-57/frames/S57catalog.htm
 # https://mapshaper.org/
 
-tools:
-	pnpm install
-	touch node_modules/.nobackup
-	make -C $@
-
 dev:
 	make -B styles
 	pnpx vite
 
 open:
 	pnpx vite --open
+
+tools:
+	pnpm install
+	touch node_modules/.nobackup
+	make -C $@
 
 build:
 	make -B styles BASE=https://freenauticalchart.net/vector
@@ -31,23 +31,23 @@ preview:
 	pnpx vite preview
 
 deploy: build
-	rsync -hrtlv dist/ nas:mapping/www/vector/
+	rsync -hrtlv dist/ nas:mapping/www/vector/ --exclude=*.pmtiles
 
 tunnel:
-	cloudflared tunnel --url http://localhost:5173/
+	cloudflared tunnel --url http://localhost:8000/
 
 OSM=visible
 
 .PRECIOUS: data/styles/%.json
 
-data/styles/%.json: styles/s57.json
+data/styles/%.json: style-cli.mjs style.mjs
 	mkdir -p data/styles
 	N=$(patsubst data/styles/%.json,%,$@); \
 	C=$$(pmtiles show public/$$N.pmtiles |grep center:); \
 	[[ $$C =~ long:[[:space:]]*([-0-9.]+),[[:space:]]*lat:[[:space:]]*([-0-9.]+) ]] && \
 	lon="$${BASH_REMATCH[1]}" && lat="$${BASH_REMATCH[2]}"; \
-	[[ ! -v lat ]] || LL="| .center=[$$lon,$$lat]"; \
-	jq ".name=\"$$N\" | .sources.s57.url=\"mbtiles://{$$N}\" | .sprite=\"icons\" | .glyphs=\"{fontstack}/{range}.pbf\" | .layers[0].layout.visibility=\"$(OSM)\" $$LL" $< > $@
+	[[ ! -v lat ]] || LL="center=[$$lon,$$lat]"; \
+	node style-cli.mjs name="$$N" osm=true $$LL tileurl=mbtiles://{$$N} > $@
 	gl-style-validate $@
 
 BASE=http://localhost:5173

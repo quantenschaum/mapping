@@ -1,7 +1,10 @@
 import "maplibre-gl/dist/maplibre-gl.css";
-import maplibregl from "maplibre-gl";
+import * as maplibregl from "maplibre-gl";
+import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import { Protocol } from "pmtiles";
 import "./index.css";
+
+maplibregl.setWorkerUrl(workerUrl);
 
 let protocol = new Protocol();
 maplibregl.addProtocol("pmtiles", protocol.tile);
