@@ -168,6 +168,7 @@ export const ChartTools = L.Control.extend({
     const div = L.DomUtil.create("div", "charttools leaflet-bar");
     L.DomEvent.disableClickPropagation(div);
 
+    DEC = declination(map.getCenter());
     map.on("move", () => (DEC = declination(map.getCenter())));
 
     const layer = L.featureGroup().addTo(map);
@@ -657,17 +658,21 @@ export const ChartTools = L.Control.extend({
         else pb.classList.add(HIDE);
 
         b2.style.display = "none";
+        b3.style.display = "none";
         startCompass((h) => {
           b2.style.display = null;
+          b3.style.display = null;
           stopCompass();
         });
       }),
     );
     pb.appendChild(button("erase", clear));
-    pb.appendChild(button("waypoint", () => drawMarker("wp")));
-    pb.appendChild(button("bearing", drawBearing));
     const b2 = button("bearing2", () => drawBearing(null, LINE_OPTS, 1));
     pb.appendChild(b2);
+    const b3 = button("compass", compass);
+    pb.appendChild(b3);
+    pb.appendChild(button("waypoint", () => drawMarker("wp")));
+    pb.appendChild(button("bearing", drawBearing));
     pb.appendChild(button("range", drawCircle));
     pb.appendChild(
       button("bearing and range", () => drawBearingRange("-arr", "fix")),
@@ -712,61 +717,29 @@ function quaternionToHeading(quaternion) {
   return to360(360 - deg(yaw));
 }
 
-let heading;
-let compass;
-let stopCompass = () => null;
-
-function startCompass(
-  callback,
-  stype = "AbsoluteOrientationSensor",
-  frequency = 30,
-) {
-  function stop() {
-    if (compass) {
-      compass.stop();
-      compass = null;
-    }
-  }
-
-  stopCompass = stop;
-
-  function start() {
-    stop();
-    heading = null;
-    try {
-      if (!window[stype]) return;
-      console.log("starting", stype, frequency);
-      compass = new window[stype]({ frequency: frequency });
-      compass.addEventListener("error", (e) => {
-        console.error(`${compass} ${e.error.name} ${e.error.message}`);
-        stop();
-      });
-      compass.addEventListener("reading", (e) => {
-        let hdg = quaternionToHeading(compass.quaternion) + DEC;
-        if (!isFinite(hdg)) {
-          stop();
-          return;
-        }
-        if (!heading) heading = hdg;
-        let delta = to180(hdg - heading);
-        let alpha = clamp(0.2, (0.5 * Math.abs(delta)) / 10, 1);
-        heading = to360(heading + alpha * delta);
-        callback(heading);
-      });
-      compass.start();
-    } catch (x) {
-      console.error(x);
-      stop();
-    }
-  }
-
-  start();
+function isNumber(v) {
+  return typeof v === "number" && Number.isFinite(v);
 }
 
-let handler;
+let stopCompass = () => null;
 
-function startCompassIOS(callback) {
+function startCompass(callback) {
+  stopCompass();
+  let sensor = null;
+  let handler = null;
+  let heading = null;
+  let absolute = false;
+  let fallbackTimer = null;
+
   function stop() {
+    if (fallbackTimer) {
+      clearTimeout(fallbackTimer);
+      fallbackTimer = null;
+    }
+    if (sensor) {
+      sensor.stop();
+      sensor = null;
+    }
     if (handler) {
       window.removeEventListener("deviceorientation", handler, true);
       window.removeEventListener("deviceorientationabsolute", handler, true);
@@ -776,47 +749,138 @@ function startCompassIOS(callback) {
 
   stopCompass = stop;
 
-  function start() {
+  function applyHeading(hdg) {
+    if (!isNumber(hdg)) return;
+    hdg = to360(hdg + DEC);
+    if (!isNumber(heading)) heading = hdg;
+    const delta = to180(hdg - heading);
+    const alpha = clamp(0.2, 0.05 * Math.abs(delta), 1);
+    heading = to360(heading + alpha * delta);
+    console.log("HDG", heading);
+    callback(heading);
+  }
+
+  function startDeviceOrientation() {
+    console.log("startDeviceOrientation");
     stop();
-    heading = null;
-
-    handler = (event) => {
+    handler = (e) => {
+      console.log(e);
       let hdg = null;
-
-      if (typeof event.webkitCompassHeading === "number") {
-        hdg = event.webkitCompassHeading;
-      } else if (typeof event.alpha === "number") {
-        hdg = 360 - event.alpha;
+      if (typeof e.webkitCompassHeading === "number") {
+        hdg = e.webkitCompassHeading;
+      } else if (typeof e.alpha === "number") {
+        hdg = 360 - e.alpha;
       }
-
-      if (!isFinite(hdg)) return;
-
-      hdg = to360(hdg + DEC);
-      if (heading == null) heading = hdg;
-
-      const delta = to180(hdg - heading);
-      const alpha = clamp(0.2, (0.5 * Math.abs(delta)) / 10, 1);
-      heading = to360(heading + alpha * delta);
-      callback(heading);
+      if (isNumber(hdg)) absolute |= e.absolute;
+      if (absolute && !e.absolute) return;
+      applyHeading(hdg);
     };
 
-    // iPadOS may emit one or the other depending on Safari/iOS version.
     window.addEventListener("deviceorientation", handler, true);
     window.addEventListener("deviceorientationabsolute", handler, true);
   }
 
-  if (
-    typeof DeviceOrientationEvent !== "undefined" &&
-    typeof DeviceOrientationEvent.requestPermission === "function"
-  ) {
-    DeviceOrientationEvent.requestPermission()
-      .then((state) => {
-        if (state === "granted") start();
-      })
-      .catch((err) => console.error(err));
+  function requestPermissionAndStartOrientation() {
+    if (
+      typeof DeviceOrientationEvent !== "undefined" &&
+      typeof DeviceOrientationEvent.requestPermission === "function"
+    ) {
+      DeviceOrientationEvent.requestPermission()
+        .then((state) => {
+          if (state === "granted") startDeviceOrientation();
+          else console.warn("Device orientation permission denied");
+        })
+        .catch((err) => console.error(err));
+    } else {
+      startDeviceOrientation();
+    }
+  }
+
+  if (typeof window.AbsoluteOrientationSensor === "function") {
+    try {
+      sensor = new window.AbsoluteOrientationSensor({ frequency: 30 });
+      console.log("compass", sensor);
+      sensor.addEventListener("error", (e) => {
+        console.error(
+          `${sensor} ${e?.error?.name || "SensorError"} ${e?.error?.message || ""}`,
+        );
+        if (heading == null) requestPermissionAndStartOrientation();
+      });
+      sensor.addEventListener("reading", () => {
+        let hdg = quaternionToHeading(sensor.quaternion);
+        applyHeading(hdg);
+      });
+      sensor.start();
+
+      // Fallback when API exists but never produces readings (common on iOS).
+      fallbackTimer = setTimeout(() => {
+        if (heading == null) {
+          if (sensor) {
+            sensor.stop();
+            sensor = null;
+          }
+          requestPermissionAndStartOrientation();
+        }
+      }, 1200);
+    } catch (x) {
+      console.error(x);
+      requestPermissionAndStartOrientation();
+    }
   } else {
-    start();
+    requestPermissionAndStartOrientation();
   }
 }
 
-if (isApple) startCompass = startCompassIOS;
+function compass() {
+  const container = document.querySelector("body");
+  let overlay = container.querySelector(".compass-overlay");
+  if (overlay) overlay.remove();
+  overlay = document.createElement("div");
+  overlay.className = "compass-overlay";
+
+  function update(hdg) {
+    running = true;
+    const mag = hdg - DEC;
+    let html = '<div class="rose"></div>';
+    html += `<div class="mag">${dir(mag)}M</div>`;
+    html += `<div class="dec">${DEC >= 0 ? "+" : ""}${DEC.toFixed(1)}°</div>`;
+    html += `<div class="tru">${dir(hdg)}T</div>`;
+    html += `<div class="tme">${new Date().toLocaleTimeString("de-DE")}</div>`;
+    overlay.innerHTML = html;
+    const rose = overlay.querySelector(".rose");
+    rose.style.transform = `translate(-50%, -50%) rotate(${-mag}deg)`.trim();
+  }
+
+  function remove(e) {
+    console.log("remove", e);
+    e.preventDefault();
+    e.stopPropagation();
+    stopCompass();
+    overlay.remove();
+  }
+
+  let running = false;
+
+  function freeze(e) {
+    console.log("freeze", e);
+    e.preventDefault();
+    e.stopPropagation();
+    if (running) {
+      stopCompass();
+      running = false;
+      overlay.classList.add("frozen");
+    } else {
+      startCompass(update);
+      overlay.classList.remove("frozen");
+    }
+  }
+
+  overlay.onclick = freeze;
+  overlay.ondblclick = remove;
+
+  container.append(overlay);
+  update(0);
+  startCompass(update);
+}
+
+// compass();

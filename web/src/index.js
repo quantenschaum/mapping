@@ -190,14 +190,14 @@ if (isDevMode || params.get("pm") == "1") {
 }
 
 if (!isStandalone) {
-  overlays["FNC DE 2026-11"] = L.tileLayer.fallback(
-    baseurl + "/fnc-de.2026-11-02/{z}/{x}/{y}.png",
-    {
-      attribution: '<a href="/download/">FNC DE 2026-11</a>',
-      bounds: boundsDE,
-      crossOrigin: cors,
-    },
-  );
+  // overlays["FNC DE 2026-11"] = L.tileLayer.fallback(
+  //   baseurl + "/fnc-de.2026-11-02/{z}/{x}/{y}.png",
+  //   {
+  //     attribution: '<a href="/download/">FNC DE 2026-11</a>',
+  //     bounds: boundsDE,
+  //     crossOrigin: cors,
+  //   },
+  // );
   overlays["FNC DE 2026-08"] = L.tileLayer.fallback(
     baseurl + "/fnc-de.2026-08-03/{z}/{x}/{y}.png",
     {

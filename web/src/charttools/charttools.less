@@ -40,7 +40,11 @@
   }
   .button.bearing2 {
     background-image: url(charttools-brg.svg);
-    background-color: powderblue;
+    background-color: yellow;
+  }
+  .button.compass {
+    background-image: url(charttools-compass.svg);
+    background-color: yellow;
   }
   .button.bearing_and_range {
     background-image: url(charttools-brg2.svg);
@@ -54,4 +58,77 @@
 }
 .hide-cursor {
   cursor: none !important;
+}
+.compass-overlay {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 1000;
+  padding: 0;
+  font-family:
+    Roboto,
+    Dejavu Sans,
+    Arial,
+    Verdana;
+  user-select: none;
+  white-space: nowrap;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  font-size: min(25vw, 25vh);
+  background-color: white;
+  @media (max-aspect-ratio: 0.73) {
+    justify-content: flex-start;
+    background-image: linear-gradient(to bottom, red 0%, red 100%);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 2px 100%;
+    > *:nth-child(2) {
+      margin-top: calc((100vh - 50vw - 85vw) / 2);
+    }
+    div {
+      background-color: white;
+    }
+  }
+  div {
+    /* border: 1px solid red; */
+  }
+  .mag {
+    color: blue;
+  }
+  .dec {
+    font-size: 50%;
+    color: gray;
+  }
+  .tru {
+    color: green;
+  }
+  .tme {
+    font-size: 50%;
+  }
+  .rose {
+    background-color: initial;
+    background-image: url(charttools-rose.svg);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    width: min(100vw, 100vh);
+    height: min(100vw, 100vh);
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    z-index: -1;
+    opacity: 0.1;
+    @media (max-aspect-ratio: 0.73) {
+      top: 100%;
+      opacity: 0.9;
+    }
+  }
+}
+.frozen .tme {
+  color: red;
 }
