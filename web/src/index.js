@@ -689,29 +689,6 @@ if (params.get("nfs") == "1") {
 
 legend(layers);
 
-if (isSet("vector")) {
-  Promise.all([
-    import("@maplibre/maplibre-gl-leaflet"),
-    import("maplibre-gl"),
-    import("pmtiles"),
-  ]).then(([, maplibregl, { Protocol }]) => {
-    const protocol = new Protocol();
-    maplibregl.addProtocol("pmtiles", protocol.tile);
-    layers.addBaseLayer(
-      L.maplibreGL({
-        style: baseurl + "vector/fnc-de.json",
-      }),
-      "FNC-DE Vector (experimental)",
-    );
-    layers.addBaseLayer(
-      L.maplibreGL({
-        style: baseurl + "vector/fnc-nl.json",
-      }),
-      "FNC-NL Vector (experimental)",
-    );
-  });
-}
-
 if (isSet("zones")) {
   (async () => {
     const attr =
