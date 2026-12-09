@@ -24,6 +24,14 @@ const params = [
     description: "contour line colored red (±0.5m)",
   },
   {
+    name: "maxdepth",
+    type: "FLOAT",
+    default: 1000,
+    list: [-10, 1000],
+    displayName: "max depth",
+    description: "max depth of spot soundings, hide deeper (m)",
+  },
+  {
     name: "lights",
     type: "BOOLEAN",
     default: true,
@@ -72,12 +80,13 @@ export default function style({
   soundingsize = 14,
   lights = true,
   labels = true,
-  hddata = false,
+  hddata = true,
   opacity = 1,
   quality = false,
   safetycontour = 2,
   osm = false,
   topmarks = false,
+  maxdepth = 999999,
 }) {
   if (tileurl == null) {
     throw new Error("tileurl is required");
@@ -1996,6 +2005,7 @@ export default function style({
         type: "symbol",
         source: "s57",
         "source-layer": "SOUNDG",
+        filter: ["<=", ["get", "VALSOU"], maxdepth],
         layout: {
           "text-field": [
             "let",
