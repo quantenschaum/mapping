@@ -2,7 +2,7 @@ SHELL=/bin/bash
 export PATH:=$(PWD)/tools/bin:$(PWD)/node_modules/.bin:$(PATH)
 export NODE_OPTIONS="--max-old-space-size=16384"
 TODAY=$(shell date +%F)
-BAR=$(shell test -t 0 && echo --bar || true)
+BAR=$(shell test -t 0 && echo --bar --halt now,fail=1 || true)
 
 # usesful tools
 # https://stevage.github.io/vector-inspector/
@@ -47,7 +47,8 @@ data/styles/%.json: style-cli.mjs style.mjs
 	[[ $$C =~ long:[[:space:]]*([-0-9.]+),[[:space:]]*lat:[[:space:]]*([-0-9.]+) ]] && \
 	lon="$${BASH_REMATCH[1]}" && lat="$${BASH_REMATCH[2]}"; \
 	[[ ! -v lat ]] || LL="center=[$$lon,$$lat]"; \
-	node style-cli.mjs name="$$N" osm=true $$LL tileurl=mbtiles://{$$N} > $@
+	if [[ "$@" == *fnc* || "$@" == *bsh* ]]; then O=topmarks=true; fi; \
+	node style-cli.mjs name="$$N" osm=true $$LL tileurl=mbtiles://{$$N} $$O > $@
 	gl-style-validate $@
 
 BASE=http://localhost:5173
@@ -102,7 +103,7 @@ split: $(SRC)
 	[[ -f $@/M_COVR.json ]] && \
 		mapshaper $@/M_COVR.json -filter 'CATCOV==1' -o force $@/M_COVR.json || \
 		mapshaper $@/M_NSYS.json -filter 'ORIENT==null && uband>0' -o $@/M_COVR.json
-	mapshaper $@/M_COVR.json -each 'cell=chart' -o force $@/M_COVR.json
+	mapshaper $@/M_COVR.json -each 'cell=typeof chart=="string"?chart:"unknown"' -o force $@/M_COVR.json
 	# mapshaper $@/DEPARE.json -each 'areatype=DRVAL1>=10?10:DRVAL1>=5?5:DRVAL1>=2?2:DRVAL1>=0?0:-1' -filter-fields uband,areatype,DRVAL1,DRVAL2 -each 'area=this.area/1e6' -o force $@/DEPARE.json
 	mapshaper $@/DEPARE.json -each 'hd=typeof chart=="string" && chart.startsWith("DE6H")' -o force $@/DEPARE.json
 	mapshaper $@/DEPCNT.json -each 'hd=typeof chart=="string" && chart.startsWith("DE6H")' -o force $@/DEPCNT.json
