@@ -30,6 +30,8 @@ const HEIGHT = german ? "Höhe" : dutch ? "Hoogte" : "Height";
 const TIMEZONE =
   PARAMS.get("tz") || Intl.DateTimeFormat().resolvedOptions().timeZone;
 
+const renderer = L.canvas({ tolerance: 10 });
+
 let tideDataHelgoland;
 
 async function hwHelgoland() {
@@ -414,6 +416,7 @@ export async function addTideGaugesDE(map) {
                 ? "white"
                 : "lightblue",
             fillOpacity: 1,
+            renderer,
           })
             .bindPopup(
               `<a target="_blank" href="${p.bsh_url_waterlevel ?? "https://gezeiten.bsh.de/" + f.id}">${p.gauge_label}</a>`,
@@ -470,6 +473,7 @@ export async function addTideGaugesNL(map, kind = "astronomische-getij") {
         color: iswh ? props.locationColor : "#4e91ea",
         fillColor: "white",
         fillOpacity: 1,
+        renderer,
       });
     },
     onEachFeature: (feature, layer) => {
@@ -670,6 +674,7 @@ export async function addTideGaugesUK(map, preFetch = false) {
           color: "darkblue",
           fillColor: continuous ? "white" : "gray",
           fillOpacity: 1,
+          renderer,
         })
           .bindPopup(
             `<a target="_blank" href="https://easytide.admiralty.co.uk/?PortID=${ID}">${name}</a>`,
@@ -788,6 +793,7 @@ export async function addTideGaugesFR(map, preFetch = false) {
           color: "purple",
           fillColor: "white",
           fillOpacity: 1,
+          renderer,
         })
           .bindPopup(
             `<a target="_blank" href="https://maree.shom.fr/harbor/${ID}">${name}</a>`,
