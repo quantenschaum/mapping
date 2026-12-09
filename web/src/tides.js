@@ -19,18 +19,18 @@ const PARAMS = new URLSearchParams(window.location.search);
 const baseurl = "https://freenauticalchart.net";
 const attrTides =
   '<a href="/download/tides/">Tidal Atlas *</a> (<a target="_blank" href="https://www.geoseaportal.de/mapapps/resources/apps/gezeitenstromatlas">BSH</a>)';
-const locale =
+export const locale =
   PARAMS.get("locale") || navigator.language || navigator.userLanguage;
-const german = locale.startsWith("de");
-const dutch = locale.startsWith("nl");
-const lang = german ? "de" : "en";
-const SOURCE = german ? "Quelle" : dutch ? "bron" : "source";
+export const german = locale.startsWith("de");
+export const dutch = locale.startsWith("nl");
+export const lang = german ? "de" : "en";
+export const SOURCE = german ? "Quelle" : dutch ? "bron" : "source";
 const DATE = german ? "Tag" : dutch ? "Dag" : "Day";
 const HEIGHT = german ? "Höhe" : dutch ? "Hoogte" : "Height";
 const TIMEZONE =
   PARAMS.get("tz") || Intl.DateTimeFormat().resolvedOptions().timeZone;
 
-const renderer = L.canvas({ tolerance: 10 });
+export const renderer = L.canvas({ tolerance: 10 });
 
 let tideDataHelgoland;
 

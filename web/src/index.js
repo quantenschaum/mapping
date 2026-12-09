@@ -36,6 +36,7 @@ import "leaflet-mouse-position";
 import "leaflet-mouse-position/src/L.Control.MousePosition.css";
 import { ChartTools } from "./charttools/charttools";
 import { declination } from "./charttools/declination";
+import { addTideDiamondsDE } from "./tidalDiamonds";
 
 const params = new URLSearchParams(window.location.search);
 function isSet(name) {
@@ -696,6 +697,8 @@ if (isStandalone || isDevMode || params.get("tides")) {
 } else {
   Promise.all([addTideGaugesDE(map), addTideGaugesNL(map)]);
 }
+
+addTideDiamondsDE(map);
 
 if (params.get("bfs")) {
   addBfS(map, params.get("bfs"));
