@@ -704,8 +704,7 @@ export async function addTideGaugesFR(map, preFetch = false) {
     const today = new Date().toISOString().split("T")[0];
     const data = await fetch(
       // `/tides/fr/b2q8lrcdl4s04cbabsj4nhcb/hdm/spm/hlt?harborName=${ID}&duration=2&date=${today}&utc=0&correlation=1`,
-      `/tides/fr/api/hdm/spm/hlt?harborName=${ID}&duration=2&date=${today}&utc=0&correlation=1
-`,
+      `/tides/fr/api/hdm/spm/hlt?harborName=${ID}&duration=2&date=${today}&utc=0&correlation=1`,
     )
       .then((r) => r.json())
       .catch(log);
