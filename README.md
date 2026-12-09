@@ -1,13 +1,14 @@
 # BSH-DATEN
 
-Die Daten in diesem Ordner wurden von den folgenden Endpunkten, die das BSH öffentlich zur Verfügung stellt und unter https://gdi.bsh.de/public/public_services.html auflistet, abgerufen:
+Die Daten in diesem Ordner wurden von den folgenden Endpunkten, die das BSH öffentlich zur Verfügung stellt und u.a. unter https://gdi.bsh.de/public/public_services.html und https://www.geoportal.de auflistet, abgerufen:
 
-- https://gdi.bsh.de/en/mapservice/Aids-to-Navigation-for-Nautical-Products-WMS
-- https://gdi.bsh.de/en/mapservice/Hydrographic-Data-for-Nautical-Products-WMS
-- https://gdi.bsh.de/en/mapservice/Underwater-Obstructions-for-Nautical-Products-WMS
-- https://gdi.bsh.de/en/mapservice/Land-and-Marine-Areas-for-Nautical-Products-WMS
-- https://gdi.bsh.de/en/mapservice/Topography-for-Nautical-Products-WMS
-- https://gdi.bsh.de/en/mapservice/Maritime-Boundaries-for-Nautical-Products-WMS
+- https://gdi.bsh.de/mapservice/Aids-to-Navigation-for-Nautical-Products-WMS
+- https://gdi.bsh.de/mapservice/Hydrographic-Data-for-Nautical-Products-WMS
+- https://gdi.bsh.de/mapservice/Underwater-Obstructions-for-Nautical-Products-WMS
+- https://gdi.bsh.de/mapservice/Land-and-Marine-Areas-for-Nautical-Products-WMS
+- https://gdi.bsh.de/mapservice/Topography-for-Nautical-Products-WMS
+- https://gdi.bsh.de/mapservice/Maritime-Boundaries-for-Nautical-Products-WMS
+- https://gdi.bsh.de/mapservice_gs/Seezeichen/wms
 
 Die Daten wurden in Layer aufgeteilt, ein Layer pro Datei.
 
@@ -34,10 +35,34 @@ Eine Einschränkung der Nutungszwecke ist im Rahmen der GeoNutzV nicht vorgesehe
 Einzelne Layer wurden selektiv aus den oben genannten Endpunken zu späteren Zeitpunkten aktualisiert.
 Die Einzellotungen wurden mangels Verfügbarkeit nicht aktualisiert, es kann also zu Abweichungen zwischen Tiefenpunkten und Konturlinien kommen, die Konturlinien sind aktueller.
 
-|   Datum    | Layer  | Beschreibung  |
-| :--------: | :----: | :------------ |
-| 2026-11-13 | DEPARE | Konturflächen |
-| 2026-11-13 | DEPCNT | Tiefenlinien  |
+|   Datum    | Layer  | Beschreibung              |
+| :--------: | :----: | :------------------------ |
+| 2026-12-09 | DEPARE | Konturflächen             |
+| 2026-12-09 | DEPCNT | Tiefenlinien              |
+| 2026-12-09 | BCNCAR | Kardinalzeichen           |
+| 2026-12-09 | BCNLAT | Laterale Seezeichen       |
+| 2026-12-09 | BOYCAR | Kardinaltonnen            |
+| 2026-12-09 | BOYLAT | Laterale Tonnen           |
+| 2026-12-09 | BOYSPP | Sonderzeichen-Tonnen      |
+| 2026-12-09 | FOGSIG | Nebelsignale              |
+| 2026-12-09 | LNDMRK | Landmarken                |
+| 2026-12-09 | PILPNT | Pfähle                    |
+| 2026-12-09 | TOPMAR | Toppzeichen               |
+| 2026-12-09 | BCNISD | Isolierte Gefahrenzeichen |
+| 2026-12-09 | BCNSPP | Sonderzeichen             |
+| 2026-12-09 | BOYISD | Isolierte Gefahren-Tonnen |
+| 2026-12-09 | BOYSAW | Wracktonnen               |
+| 2026-12-09 | DAYMAR | Tagesmarkierungen         |
+| 2026-12-09 | LIGHTS | Feuer                     |
+| 2026-12-09 | MORFAC | Festmacheinrichtungen     |
+| 2026-12-09 | SISTAW | Signalanlagen             |
+| 2026-12-09 | SBDARE | Bodenbeschaffenheit       |
+| 2026-12-09 | RESARE | Sperrgebiete              |
+| 2026-12-09 | RCTLPT | Verkehrszonen             |
+| 2026-12-09 | STSLNE | Basisline                 |
+| 2026-12-09 | TESARE | Territorialgebiete        |
+| 2026-12-09 | ADMARE | Administrationsgebiete    |
+| 2026-12-09 | FSHGRD | Fischgründe               |
 
 ## NfS-Korrekturen
 
