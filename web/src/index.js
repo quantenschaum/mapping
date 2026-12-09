@@ -198,6 +198,14 @@ if (!isStandalone) {
   //     crossOrigin: cors,
   //   },
   // );
+  overlays["FNC DE 2026-12"] = L.tileLayer.fallback(
+    baseurl + "/fnc-de.2026-12-07/{z}/{x}/{y}.png",
+    {
+      attribution: '<a href="/download/">FNC DE 2026-12</a>',
+      bounds: boundsDE,
+      crossOrigin: cors,
+    },
+  );
   overlays["FNC DE 2026-08"] = L.tileLayer.fallback(
     baseurl + "/fnc-de.2026-08-03/{z}/{x}/{y}.png",
     {
@@ -226,6 +234,15 @@ if (!isStandalone) {
     baseurl + "/qmap-de.2025-02-06/{z}/{x}/{y}.png",
     {
       attribution: '<a href="/download/">QMAP DE 2025-02</a>',
+      bounds: boundsDE,
+      crossOrigin: cors,
+    },
+  );
+
+  overlays["FNC NL 2026-12"] = L.tileLayer.fallback(
+    baseurl + "/fnc-nl.2026-12-07/{z}/{x}/{y}.png",
+    {
+      attribution: '<a href="/download/">FNC NL 2026-12</a>',
       bounds: boundsDE,
       crossOrigin: cors,
     },

@@ -452,7 +452,7 @@ export async function addTideGaugesDE(map) {
 export async function addTideGaugesNL(map, kind = "astronomische-getij") {
   const iswh = kind == "waterhoogte";
   const data = await fetch(
-    `/tides/nl/api/point/latestmeasurement?parameterId=${kind}`,
+    `/tides/nl/api/point/latestmeasurement?parameter=${kind}`,
   )
     .then((r) => r.json())
     .then((data) => reproject(data))
