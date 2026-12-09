@@ -47,7 +47,7 @@ data/styles/%.json: style-cli.mjs style.mjs
 	[[ $$C =~ long:[[:space:]]*([-0-9.]+),[[:space:]]*lat:[[:space:]]*([-0-9.]+) ]] && \
 	lon="$${BASH_REMATCH[1]}" && lat="$${BASH_REMATCH[2]}"; \
 	[[ ! -v lat ]] || LL="center=[$$lon,$$lat]"; \
-	if [[ "$@" == *fnc* || "$@" == *bsh* ]]; then O=topmarks=true; fi; \
+	if [[ "$@" == *fnc* || "$@" == *bsh* ]]; then O="topmarks=true"; fi; \
 	node style-cli.mjs name="$$N" osm=true $$LL tileurl=mbtiles://{$$N} $$O > $@
 	gl-style-validate $@
 
@@ -332,3 +332,5 @@ seed: seed$(R).yaml mapproxy$(R).yaml
 
 seed2x:
 	make seed R=@2x
+
+-include Makefile
