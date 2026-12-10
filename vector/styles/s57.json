@@ -2,7 +2,7 @@
   "version": 8,
   "name": "fnc-de",
   "metadata": { "maputnik:renderer": "mlgl" },
-  "center": [9.5, 54.3],
+  "center": [8.162842, 53.507651],
   "zoom": 6,
   "sources": {
     "osm": {
@@ -45,7 +45,7 @@
       "source-layer": "DRGARE",
       "filter": ["==", ["geometry-type"], "Polygon"],
       "layout": { "visibility": "visible" },
-      "paint": { "fill-color": "#eee" }
+      "paint": { "fill-color": "#eee", "fill-opacity": 1 }
     },
     {
       "id": "depth-areas",
@@ -56,13 +56,16 @@
         "all",
         ["==", ["geometry-type"], "Polygon"],
         ["any", ["has", "DRVAL1"], ["has", "DRVAL2"]],
-        ["==", ["coalesce", ["get", "hd"], false], false]
+        [
+          "any",
+          ["==", ["coalesce", ["get", "hd"], false], false],
+          ["==", ["coalesce", ["get", "hd"], false], true]
+        ]
       ],
       "layout": {
         "visibility": "visible",
         "fill-sort-key": [
           "+",
-          ["case", ["get", "hd"], 10000000, 0],
           ["*", 1000000, ["get", "uband"]],
           ["*", -1, ["coalesce", ["get", "area"], 0]]
         ]
@@ -85,7 +88,8 @@
           [">=", ["get", "DRVAL1"], 9.1],
           "white",
           "gray"
-        ]
+        ],
+        "fill-opacity": 1
       }
     },
     {
@@ -93,14 +97,23 @@
       "type": "line",
       "source": "s57",
       "source-layer": "DEPCNT",
-      "filter": ["has", "VALDCO"],
+      "filter": [
+        "all",
+        ["has", "VALDCO"],
+        [
+          "any",
+          ["==", ["coalesce", ["get", "hd"], false], false],
+          ["==", ["coalesce", ["get", "hd"], false], true]
+        ]
+      ],
       "paint": {
+        "line-opacity": ["case", ["coalesce", ["get", "hd"], false], 0.3, 1],
         "line-color": [
           "case",
           [
             "all",
-            ["<=", 1.5, ["get", "VALDCO"]],
-            [">=", 2.5, ["get", "VALDCO"]]
+            ["<=", ["-", 2, 0.5], ["get", "VALDCO"]],
+            [">=", ["+", 2, 0.5], ["get", "VALDCO"]]
           ],
           "red",
           ["==", 0, ["get", "VALDCO"]],
@@ -116,8 +129,7 @@
           ],
           1.6,
           1
-        ],
-        "line-opacity": ["case", ["coalesce", ["get", "hd"], false], 0.3, 1]
+        ]
       }
     },
     {
@@ -133,7 +145,7 @@
       "source": "s57",
       "source-layer": "LNDARE",
       "filter": ["==", ["geometry-type"], "Polygon"],
-      "paint": { "fill-color": "#F9ECC0" }
+      "paint": { "fill-color": "#F9ECC0", "fill-opacity": 1 }
     },
     {
       "id": "river-area",
@@ -595,6 +607,7 @@
       "type": "symbol",
       "source": "s57",
       "source-layer": "DWRTPT",
+      "filter": ["has", "ORIENT"],
       "layout": {
         "icon-image": "TSS-arrow-dashed",
         "icon-allow-overlap": false,
@@ -735,6 +748,7 @@
       "type": "symbol",
       "source": "s57",
       "source-layer": "RCTLPT",
+      "filter": ["has", "ORIENT"],
       "layout": {
         "icon-image": "TSS-arrow-dashed",
         "icon-allow-overlap": false,
@@ -1062,7 +1076,7 @@
           ["get", "COMCHA"]
         ],
         "text-font": ["Noto Sans Semi Bold"],
-        "text-size": 13,
+        "text-size": 14,
         "text-radial-offset": 1,
         "icon-rotate": ["get", "ORIENT"],
         "icon-size": 0.8,
@@ -1174,6 +1188,7 @@
       "type": "symbol",
       "source": "s57",
       "source-layer": "TSSLPT",
+      "filter": ["has", "ORIENT"],
       "layout": {
         "icon-image": "TSS-arrow",
         "icon-rotate": ["get", "ORIENT"],
@@ -1644,6 +1659,7 @@
       "type": "symbol",
       "source": "s57",
       "source-layer": "TS_FEB",
+      "filter": ["has", "ORIENT"],
       "layout": {
         "text-font": ["Noto Sans Regular"],
         "text-size": 12,
@@ -1768,7 +1784,7 @@
             ""
           ]
         ],
-        "text-size": 13,
+        "text-size": 14,
         "text-font": ["Noto Sans Italic"]
       },
       "paint": { "text-color": "#333" }
@@ -1780,7 +1796,7 @@
       "source-layer": "SEAARE",
       "layout": {
         "text-field": ["coalesce", ["get", "NOBJNM"], ["get", "OBJNAM"]],
-        "text-size": 13,
+        "text-size": 14,
         "text-font": ["Noto Sans Italic"]
       },
       "paint": { "text-color": "#333" }
@@ -1851,6 +1867,7 @@
       "type": "symbol",
       "source": "s57",
       "source-layer": "SOUNDG",
+      "filter": ["<=", ["get", "VALSOU"], 999999],
       "layout": {
         "text-field": [
           "let",
@@ -1942,7 +1959,7 @@
             ]
           ]
         ],
-        "text-size": 13,
+        "text-size": 14,
         "text-font": ["Noto Sans Regular"],
         "text-anchor": "center",
         "symbol-sort-key": ["get", "VALSOU"],
@@ -2176,6 +2193,7 @@
         ["!", ["in", ",11,", ["concat", ",", ["get", "STATUS"], ","]]]
       ],
       "layout": {
+        "visibility": "visible",
         "icon-image": [
           "coalesce",
           [
@@ -2245,6 +2263,7 @@
         ["all", ["!=", ["get", "SECTR1"], 0], ["!=", ["get", "SECTR2"], 359.9]]
       ],
       "layout": {
+        "visibility": "visible",
         "icon-image": "line-dashed",
         "icon-rotate": ["get", "SECTR1"],
         "icon-offset": [0, 256],
@@ -2264,8 +2283,7 @@
         "icon-pitch-alignment": "map",
         "icon-rotation-alignment": "map",
         "icon-ignore-placement": true,
-        "icon-allow-overlap": true,
-        "visibility": "visible"
+        "icon-allow-overlap": true
       },
       "paint": { "icon-opacity": 0.7 }
     },
@@ -2282,6 +2300,7 @@
         ["all", ["!=", ["get", "SECTR1"], 0], ["!=", ["get", "SECTR2"], 359.9]]
       ],
       "layout": {
+        "visibility": "visible",
         "icon-image": "line-dashed",
         "icon-rotate": ["get", "SECTR2"],
         "icon-offset": [0, 256],
@@ -2301,8 +2320,7 @@
         "icon-pitch-alignment": "map",
         "icon-rotation-alignment": "map",
         "icon-allow-overlap": true,
-        "icon-ignore-placement": true,
-        "visibility": "visible"
+        "icon-ignore-placement": true
       },
       "paint": { "icon-opacity": 0.7 }
     },
@@ -2320,6 +2338,7 @@
         ["all", ["!=", ["get", "SECTR1"], 0], ["!=", ["get", "SECTR2"], 359.9]]
       ],
       "layout": {
+        "visibility": "visible",
         "icon-image": [
           "let",
           "angle",
@@ -2376,7 +2395,6 @@
         ],
         "icon-pitch-alignment": "map",
         "icon-rotation-alignment": "map",
-        "visibility": "visible",
         "icon-allow-overlap": true,
         "icon-ignore-placement": true
       },
@@ -2396,6 +2414,7 @@
         ["all", ["!=", ["get", "SECTR1"], 0], ["!=", ["get", "SECTR2"], 359.9]]
       ],
       "layout": {
+        "visibility": "visible",
         "icon-image": [
           "let",
           "angle",
@@ -2480,7 +2499,6 @@
         ],
         "icon-pitch-alignment": "map",
         "icon-rotation-alignment": "map",
-        "visibility": "visible",
         "icon-allow-overlap": true,
         "icon-ignore-placement": true
       },
@@ -2500,6 +2518,7 @@
         ["all", ["!=", ["get", "SECTR1"], 0], ["!=", ["get", "SECTR2"], 359.9]]
       ],
       "layout": {
+        "visibility": "visible",
         "icon-image": [
           "let",
           "angle",
@@ -2583,7 +2602,6 @@
         ],
         "icon-pitch-alignment": "map",
         "icon-rotation-alignment": "map",
-        "visibility": "visible",
         "icon-allow-overlap": true,
         "icon-ignore-placement": true
       },
@@ -2687,7 +2705,7 @@
           ],
           ["concat", "TOPSHP/", ["coalesce", ["get", "TOPSHP"], "3"], "/0/0"]
         ],
-        "visibility": "none",
+        "visibility": "visible",
         "icon-allow-overlap": true,
         "icon-ignore-placement": true,
         "icon-anchor": "bottom",
@@ -2741,7 +2759,7 @@
         ],
         "icon-rotate": ["match", ["get", "BOYSHP"], [6, 7], 0, 15],
         "icon-size": 1,
-        "visibility": "visible",
+        "visibility": "none",
         "icon-allow-overlap": true,
         "icon-ignore-placement": true,
         "icon-anchor": "bottom"
@@ -2794,7 +2812,7 @@
         ],
         "icon-allow-overlap": true,
         "icon-ignore-placement": true,
-        "visibility": "visible",
+        "visibility": "none",
         "icon-anchor": "bottom"
       }
     },
@@ -3018,8 +3036,9 @@
       "type": "symbol",
       "source": "s57",
       "source-layer": "LIGHTS",
-      "filter": ["has", "VALNMR"],
+      "filter": ["all", ["has", "VALNMR"]],
       "layout": {
+        "visibility": "visible",
         "icon-image": [
           "case",
           [">", ["get", "VALNMR"], 10],
@@ -3041,8 +3060,7 @@
           ""
         ],
         "text-font": ["Noto Sans Regular"],
-        "text-size": 12,
-        "visibility": "visible"
+        "text-size": 12
       }
     },
     {
@@ -3397,7 +3415,15 @@
       "type": "symbol",
       "source": "s57",
       "source-layer": "DEPCNT",
-      "filter": ["has", "VALDCO"],
+      "filter": [
+        "all",
+        ["has", "VALDCO"],
+        [
+          "any",
+          ["==", ["coalesce", ["get", "hd"], false], false],
+          ["==", ["coalesce", ["get", "hd"], false], true]
+        ]
+      ],
       "layout": {
         "text-field": ["get", "VALDCO"],
         "text-font": ["Noto Sans Regular"],
@@ -3701,12 +3727,12 @@
       "source": "s57",
       "source-layer": "LNDMRK",
       "layout": {
+        "visibility": "visible",
         "text-size": 12,
         "text-field": ["get", "OBJNAM"],
         "text-font": ["Noto Sans Semi Bold"],
         "text-justify": "auto",
         "text-radial-offset": 1,
-        "visibility": "visible",
         "text-anchor": "bottom-left"
       }
     },
@@ -3716,6 +3742,7 @@
       "source": "s57",
       "source-layer": "beacons",
       "layout": {
+        "visibility": "visible",
         "text-size": 12,
         "text-field": ["get", "OBJNAM"],
         "text-font": ["Noto Sans Semi Bold"],
@@ -3730,6 +3757,7 @@
       "source": "s57",
       "source-layer": "buoys",
       "layout": {
+        "visibility": "visible",
         "text-size": 12,
         "text-field": ["get", "OBJNAM"],
         "text-font": ["Noto Sans Semi Bold"],
@@ -3762,6 +3790,7 @@
         ]
       ],
       "layout": {
+        "visibility": "visible",
         "text-font": ["Noto Sans Regular"],
         "text-size": [
           "case",
@@ -3976,6 +4005,7 @@
       "source": "s57",
       "source-layer": "M_QUAL",
       "layout": {
+        "visibility": "none",
         "text-field": [
           "format",
           [
@@ -4004,7 +4034,6 @@
         "text-allow-overlap": false,
         "text-font": ["Noto Sans Bold"],
         "text-ignore-placement": false,
-        "visibility": "none",
         "icon-ignore-placement": false
       },
       "paint": {
@@ -4076,5 +4105,5 @@
       "layout": { "visibility": "none" }
     }
   ],
-  "id": "h83iane"
+  "id": "890g9qd"
 }

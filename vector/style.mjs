@@ -728,6 +728,7 @@ export default function style({
         type: "symbol",
         source: "s57",
         "source-layer": "DWRTPT",
+        filter: ["has", "ORIENT"],
         layout: {
           "icon-image": "TSS-arrow-dashed",
           "icon-allow-overlap": false,
@@ -1314,6 +1315,7 @@ export default function style({
         type: "symbol",
         source: "s57",
         "source-layer": "TSSLPT",
+        filter: ["has", "ORIENT"],
         layout: {
           "icon-image": "TSS-arrow",
           "icon-rotate": ["get", "ORIENT"],
@@ -1792,6 +1794,7 @@ export default function style({
         type: "symbol",
         source: "s57",
         "source-layer": "TS_FEB",
+        filter: ["has", "ORIENT"],
         layout: {
           "text-font": font_regular,
           "text-size": fontsize,
