@@ -2718,6 +2718,8 @@
           ["literal", [0, -8]],
           3,
           ["literal", [0, -9]],
+          6,
+          ["literal", [0, -8]],
           ["literal", [0, -22]]
         ]
       }
@@ -2755,6 +2757,8 @@
           ["literal", [0, -8]],
           3,
           ["literal", [0, -9]],
+          6,
+          ["literal", [0, -8]],
           ["literal", [0, -22]]
         ],
         "icon-rotate": ["match", ["get", "BOYSHP"], [6, 7], 0, 15],
