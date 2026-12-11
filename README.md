@@ -37,32 +37,32 @@ Die Einzellotungen wurden mangels Verfügbarkeit nicht aktualisiert, es kann als
 
 |   Datum    | Layer  | Beschreibung              |
 | :--------: | :----: | :------------------------ |
-| 2026-12-09 | DEPARE | Konturflächen             |
-| 2026-12-09 | DEPCNT | Tiefenlinien              |
-| 2026-12-09 | BCNCAR | Kardinalzeichen           |
-| 2026-12-09 | BCNLAT | Laterale Seezeichen       |
-| 2026-12-09 | BOYCAR | Kardinaltonnen            |
-| 2026-12-09 | BOYLAT | Laterale Tonnen           |
-| 2026-12-09 | BOYSPP | Sonderzeichen-Tonnen      |
-| 2026-12-09 | FOGSIG | Nebelsignale              |
-| 2026-12-09 | LNDMRK | Landmarken                |
-| 2026-12-09 | PILPNT | Pfähle                    |
-| 2026-12-09 | TOPMAR | Toppzeichen               |
-| 2026-12-09 | BCNISD | Isolierte Gefahrenzeichen |
-| 2026-12-09 | BCNSPP | Sonderzeichen             |
-| 2026-12-09 | BOYISD | Isolierte Gefahren-Tonnen |
-| 2026-12-09 | BOYSAW | Wracktonnen               |
-| 2026-12-09 | DAYMAR | Tagesmarkierungen         |
-| 2026-12-09 | LIGHTS | Feuer                     |
-| 2026-12-09 | MORFAC | Festmacheinrichtungen     |
-| 2026-12-09 | SISTAW | Signalanlagen             |
-| 2026-12-09 | SBDARE | Bodenbeschaffenheit       |
-| 2026-12-09 | RESARE | Sperrgebiete              |
-| 2026-12-09 | RCTLPT | Verkehrszonen             |
-| 2026-12-09 | STSLNE | Basisline                 |
-| 2026-12-09 | TESARE | Territorialgebiete        |
-| 2026-12-09 | ADMARE | Administrationsgebiete    |
-| 2026-12-09 | FSHGRD | Fischgründe               |
+| 2026-12-11 | DEPARE | Konturflächen             |
+| 2026-12-11 | DEPCNT | Tiefenlinien              |
+| 2026-12-11 | BCNCAR | Kardinalzeichen           |
+| 2026-12-11 | BCNLAT | Laterale Seezeichen       |
+| 2026-12-11 | BOYCAR | Kardinaltonnen            |
+| 2026-12-11 | BOYLAT | Laterale Tonnen           |
+| 2026-12-11 | BOYSPP | Sonderzeichen-Tonnen      |
+| 2026-12-11 | FOGSIG | Nebelsignale              |
+| 2026-12-11 | LNDMRK | Landmarken                |
+| 2026-12-11 | PILPNT | Pfähle                    |
+| 2026-12-11 | TOPMAR | Toppzeichen               |
+| 2026-12-11 | BCNISD | Isolierte Gefahrenzeichen |
+| 2026-12-11 | BCNSPP | Sonderzeichen             |
+| 2026-12-11 | BOYISD | Isolierte Gefahren-Tonnen |
+| 2026-12-11 | BOYSAW | Wracktonnen               |
+| 2026-12-11 | DAYMAR | Tagesmarkierungen         |
+| 2026-12-11 | LIGHTS | Feuer                     |
+| 2026-12-11 | MORFAC | Festmacheinrichtungen     |
+| 2026-12-11 | SISTAW | Signalanlagen             |
+| 2026-12-11 | SBDARE | Bodenbeschaffenheit       |
+| 2026-12-11 | RESARE | Sperrgebiete              |
+| 2026-12-11 | RCTLPT | Verkehrszonen             |
+| 2026-12-11 | STSLNE | Basisline                 |
+| 2026-12-11 | TESARE | Territorialgebiete        |
+| 2026-12-11 | ADMARE | Administrationsgebiete    |
+| 2026-12-11 | FSHGRD | Fischgründe               |
 
 ## NfS-Korrekturen
 
@@ -105,3 +105,4 @@ Die Einzellotungen wurden mangels Verfügbarkeit nicht aktualisiert, es kann als
 | 47/2026 |     ✓      |       ✓       |
 | 48/2026 |     ✓      |       ✓       |
 | 49/2026 |     ✓      |       ✓       |
+| 50/2026 |     ✓      |       ✓       |
