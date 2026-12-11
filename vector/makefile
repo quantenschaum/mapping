@@ -48,15 +48,26 @@ data/styles/%.json: style-cli.mjs style.mjs
 	lon="$${BASH_REMATCH[1]}" && lat="$${BASH_REMATCH[2]}"; \
 	[[ ! -v lat ]] || LL="center=[$$lon,$$lat]"; \
 	if [[ "$@" == *fnc* || "$@" == *bsh* ]]; then O="topmarks=true"; fi; \
-	node style-cli.mjs name="$$N" osm=true $$LL tileurl=mbtiles://{$$N} $$O > $@
+	node $< name="$$N" attribution="$$N $(TODAY)" osm=true $$LL tileurl="mbtiles://{$$N}" $$O > $@
 	gl-style-validate $@
 
 BASE=http://localhost:5173
 
-public/%.json: data/styles/%.json
+# public/%.json: data/styles/%.json
+# 	mkdir -p public
+# 	N=$(patsubst public/%.json,%,$@); \
+# 	jq ".name=\"$$N\" | .sources.s57.url=\"pmtiles://$(BASE)/$$N.pmtiles\" | .sources.s57.attribution=\"$$N $(TODAY)\" | .sprite=\"$(BASE)/icons\" | .glyphs=\"$(BASE)/fonts/{fontstack}/{range}.pbf\"" $< > $@
+
+public/%.json: style-cli.mjs style.mjs data/styles/%.json
 	mkdir -p public
 	N=$(patsubst public/%.json,%,$@); \
-	jq ".name=\"$$N\" | .sources.s57.url=\"pmtiles://$(BASE)/$$N.pmtiles\" | .sources.s57.attribution=\"$$N $(TODAY)\" | .sprite=\"$(BASE)/icons\" | .glyphs=\"$(BASE)/fonts/{fontstack}/{range}.pbf\"" $< > $@
+	C=$$(pmtiles show public/$$N.pmtiles |grep center:); \
+	[[ $$C =~ long:[[:space:]]*([-0-9.]+),[[:space:]]*lat:[[:space:]]*([-0-9.]+) ]] && \
+	lon="$${BASH_REMATCH[1]}" && lat="$${BASH_REMATCH[2]}"; \
+	[[ ! -v lat ]] || LL="center=[$$lon,$$lat]"; \
+	if [[ "$@" == *fnc* || "$@" == *bsh* ]]; then O="topmarks=true"; fi; \
+	node $< name="$$N" attribution="$$N $(TODAY)" osm=false $$LL tileurl="pmtiles://$(BASE)/$$N.pmtiles" sprite="$(BASE)/icons" glyphs="$(BASE)/fonts/{fontstack}/{range}.pbf" $$O > $@
+	gl-style-validate $@
 
 sprites:
 	cd .. && make -B icons/gen && rm icons/gen/compass-*

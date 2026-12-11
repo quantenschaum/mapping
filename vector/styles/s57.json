@@ -1962,8 +1962,12 @@
         "text-size": 14,
         "text-font": ["Noto Sans Regular"],
         "text-anchor": "center",
-        "symbol-sort-key": ["get", "VALSOU"],
-        "visibility": "visible",
+        "symbol-sort-key": [
+          "case",
+          [">", 0, ["coalesce", ["get", "inrange"], 0]],
+          999999,
+          ["get", "VALSOU"]
+        ],
         "text-optional": false
       },
       "paint": {
@@ -1974,6 +1978,12 @@
           ["<", 5, ["get", "VALSOU"]],
           "gray",
           "black"
+        ],
+        "text-opacity": [
+          "case",
+          [">", 0, ["coalesce", ["get", "inrange"], 0]],
+          0.2,
+          1
         ]
       }
     },
@@ -4109,5 +4119,5 @@
       "layout": { "visibility": "none" }
     }
   ],
-  "id": "890g9qd"
+  "id": "8fey28d"
 }

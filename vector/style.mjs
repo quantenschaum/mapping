@@ -71,6 +71,7 @@ const params = [
 
 export default function style({
   name = "FNC",
+  attribution = "",
   tileurl = null,
   sprite = "icons",
   glyphs = "{fontstack}/{range}.pbf",
@@ -122,7 +123,7 @@ export default function style({
         tileSize: 256,
         attribution: "OSM",
       },
-      s57: { type: "vector", url: tileurl },
+      s57: { type: "vector", url: tileurl, attribution },
     },
     sprite,
     glyphs,
@@ -2103,8 +2104,12 @@ export default function style({
           "text-size": fontsize3,
           "text-font": font_regular,
           "text-anchor": "center",
-          "symbol-sort-key": ["get", "VALSOU"],
-          visibility: "visible",
+          "symbol-sort-key": [
+            "case",
+            [">", 0, ["coalesce", ["get", "inrange"], 0]],
+            999999,
+            ["get", "VALSOU"],
+          ],
           "text-optional": false,
         },
         paint: {
@@ -2115,6 +2120,12 @@ export default function style({
             ["<", 5, ["get", "VALSOU"]],
             "gray",
             "black",
+          ],
+          "text-opacity": [
+            "case",
+            [">", 0, ["coalesce", ["get", "inrange"], 0]],
+            0.2,
+            1,
           ],
         },
       },
