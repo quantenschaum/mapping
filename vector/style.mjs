@@ -93,10 +93,10 @@ export default function style({
     throw new Error("tileurl is required");
   }
   const font = "Noto Sans";
-  const font_regular = [font + " Regular"];
-  const font_regular_semibold = [font + " Semi Bold"];
-  const font_regular_bold = [font + " Bold"];
-  const font_regular_italic = [font + " Italic"];
+  const regular = [font + " Regular"];
+  const semibold = [font + " Semi Bold"];
+  const bold = [font + " Bold"];
+  const italic = [font + " Italic"];
   const fontsize2 = (14 / 12) * fontsize;
   const fontsize3 = soundingsize || fontsize;
 
@@ -474,7 +474,7 @@ export default function style({
             "sluice",
             "",
           ],
-          "text-font": font_regular,
+          "text-font": regular,
           "text-size": fontsize,
         },
       },
@@ -826,7 +826,7 @@ export default function style({
           ],
           "icon-size": 0.8,
           "text-field": ["get", "OBJNAM"],
-          "text-font": font_regular,
+          "text-font": regular,
           "text-size": fontsize,
           "text-variable-anchor": ["top", "bottom", "left", "right"],
           "text-radial-offset": 1.5,
@@ -1002,7 +1002,7 @@ export default function style({
               "",
             ],
           ],
-          "text-font": font_regular,
+          "text-font": regular,
           "text-size": fontsize,
           "text-offset": [0, 0.5],
           "symbol-spacing": 300,
@@ -1140,7 +1140,7 @@ export default function style({
         layout: {
           "text-field": ["concat", ["get", "OBJNAM"], " ", ["get", "INFORM"]],
           "text-size": fontsize,
-          "text-font": font_regular_bold,
+          "text-font": bold,
           "text-allow-overlap": true,
           "text-variable-anchor": [
             "bottom-right",
@@ -1173,7 +1173,7 @@ export default function style({
         minzoom: 11,
         layout: {
           "text-field": ["get", "OBJNAM"],
-          "text-font": font_regular,
+          "text-font": regular,
           "text-size": fontsize,
           "symbol-placement": "line",
           "text-offset": [0, -0.8],
@@ -1197,7 +1197,7 @@ export default function style({
             ["slice", ["get", "COMCHA"], 1, -1],
             ["get", "COMCHA"],
           ],
-          "text-font": font_regular_semibold,
+          "text-font": semibold,
           "text-size": fontsize2,
           "text-radial-offset": 1,
           "icon-rotate": ["get", "ORIENT"],
@@ -1216,7 +1216,7 @@ export default function style({
         filter: ["==", ["geometry-type"], "Point"],
         layout: {
           "text-field": ["get", "OBJNAM"],
-          "text-font": font_regular,
+          "text-font": regular,
           "text-size": fontsize,
           "text-variable-anchor": ["top", "left", "right", "bottom"],
           "text-radial-offset": 1.5,
@@ -1234,7 +1234,7 @@ export default function style({
           "icon-ignore-placement": true,
           "text-field": ["get", "OBJNAM"],
           "text-size": fontsize,
-          "text-font": font_regular,
+          "text-font": regular,
           "text-variable-anchor": ["top", "left", "right", "bottom"],
           "text-radial-offset": 1,
         },
@@ -1266,7 +1266,7 @@ export default function style({
           "icon-allow-overlap": true,
           "icon-ignore-placement": true,
           "text-field": ["get", "OBJNAM"],
-          "text-font": font_regular_semibold,
+          "text-font": semibold,
           "text-size": fontsize,
           "text-radial-offset": 1,
           "text-anchor": "bottom-left",
@@ -1574,7 +1574,7 @@ export default function style({
         "source-layer": "HRBFAC",
         layout: {
           "text-field": ["coalesce", ["get", "NOBJNM"], ["get", "OBJNAM"]],
-          "text-font": font_regular,
+          "text-font": regular,
           "text-size": fontsize,
           "text-variable-anchor": ["top", "left", "bottom", "right"],
           "text-justify": "auto",
@@ -1628,7 +1628,7 @@ export default function style({
         "source-layer": "WEDKLP",
         layout: {
           "text-field": ["coalesce", ["get", "NOBJNM"], ["get", "OBJNAM"]],
-          "text-font": font_regular,
+          "text-font": regular,
           "text-size": fontsize,
           "text-anchor": "center",
           visibility: "visible",
@@ -1722,7 +1722,7 @@ export default function style({
               ],
             ],
           ],
-          "text-font": font_regular,
+          "text-font": regular,
           "text-size": fontsize,
           "text-anchor": "center",
           visibility: "visible",
@@ -1797,7 +1797,7 @@ export default function style({
         "source-layer": "TS_FEB",
         filter: ["has", "ORIENT"],
         layout: {
-          "text-font": font_regular,
+          "text-font": regular,
           "text-size": fontsize,
           "text-field": ["get", "CURVEL"],
           "icon-allow-overlap": true,
@@ -1818,7 +1818,7 @@ export default function style({
         source: "s57",
         "source-layer": "DISMAR",
         layout: {
-          "text-font": font_regular,
+          "text-font": regular,
           "text-size": fontsize,
           "text-field": [
             "concat",
@@ -1845,7 +1845,7 @@ export default function style({
             "signal",
           ],
           "text-field": "SS",
-          "text-font": font_regular,
+          "text-font": regular,
           "text-size": fontsize,
           "text-variable-anchor": ["bottom", "left", "right", "top"],
           "text-radial-offset": 1,
@@ -1862,7 +1862,7 @@ export default function style({
         layout: {
           "icon-image": "signal",
           "text-field": "SS",
-          "text-font": font_regular,
+          "text-font": regular,
           "text-size": fontsize,
           "text-variable-anchor": ["bottom", "left", "right", "top"],
           "text-radial-offset": 1,
@@ -1927,7 +1927,7 @@ export default function style({
             ],
           ],
           "text-size": fontsize2,
-          "text-font": font_regular_italic,
+          "text-font": italic,
         },
         paint: { "text-color": "#333" },
       },
@@ -1939,7 +1939,7 @@ export default function style({
         layout: {
           "text-field": ["coalesce", ["get", "NOBJNM"], ["get", "OBJNAM"]],
           "text-size": fontsize2,
-          "text-font": font_regular_italic,
+          "text-font": italic,
         },
         paint: { "text-color": "#333" },
       },
@@ -1949,7 +1949,7 @@ export default function style({
         source: "s57",
         "source-layer": "FAIRWY",
         layout: {
-          "text-font": font_regular,
+          "text-font": regular,
           "text-size": fontsize,
           "text-field": ["coalesce", ["get", "NOBJNM"], ["get", "OBJNAM"]],
           "symbol-placement": "point",
@@ -1965,7 +1965,7 @@ export default function style({
         "source-layer": "ACHARE",
         layout: {
           "symbol-spacing": 200,
-          "text-font": font_regular,
+          "text-font": regular,
           "text-size": fontsize,
           "text-field": ["coalesce", ["get", "NOBJNM"], ["get", "OBJNAM"]],
           "text-anchor": "top",
@@ -1994,7 +1994,7 @@ export default function style({
         ],
         layout: {
           "text-field": ["get", "cell"],
-          "text-font": font_regular,
+          "text-font": regular,
           "text-size": fontsize,
           "symbol-placement": "line",
           "text-anchor": "center",
@@ -2102,7 +2102,7 @@ export default function style({
             ],
           ],
           "text-size": fontsize3,
-          "text-font": font_regular,
+          "text-font": regular,
           "text-anchor": "center",
           "symbol-sort-key": [
             "case",
@@ -2156,7 +2156,7 @@ export default function style({
             ],
           ],
           "text-field": "({VALSOU})",
-          "text-font": font_regular,
+          "text-font": regular,
           "text-size": ["case", ["has", "VALSOU"], fontsize, 0],
           "text-anchor": "top",
           "text-optional": true,
@@ -2184,7 +2184,7 @@ export default function style({
             "obstruction",
           ],
           "text-field": "({VALSOU})",
-          "text-font": font_regular,
+          "text-font": regular,
           "text-size": ["case", ["has", "VALSOU"], fontsize, 0],
           "text-anchor": "top",
           "text-optional": true,
@@ -2239,7 +2239,7 @@ export default function style({
             ],
           ],
           "text-field": "({VALSOU})",
-          "text-font": font_regular,
+          "text-font": regular,
           "text-size": ["case", ["has", "VALSOU"], fontsize, 0],
           "text-anchor": "top",
           "text-optional": true,
@@ -2273,7 +2273,7 @@ export default function style({
           "text-optional": true,
           "text-field": ["get", "OBJNAM"],
           "text-size": fontsize,
-          "text-font": font_regular_semibold,
+          "text-font": semibold,
           "text-justify": "auto",
           "text-variable-anchor": ["bottom-left", "bottom-right"],
           "text-radial-offset": 1,
@@ -3029,7 +3029,7 @@ export default function style({
             "light_float/generic",
           ],
           "text-field": ["get", "OBJNAM"],
-          "text-font": font_regular_semibold,
+          "text-font": semibold,
           "text-size": fontsize,
           "text-radial-offset": 1,
           "text-variable-anchor": ["bottom-left", "bottom-right"],
@@ -3235,7 +3235,7 @@ export default function style({
             "(exting)",
             "",
           ],
-          "text-font": font_regular,
+          "text-font": regular,
           "text-size": fontsize,
         },
       },
@@ -3247,7 +3247,7 @@ export default function style({
         filter: ["all", ["has", "INFORM"]],
         layout: {
           "text-field": ["get", "INFORM"],
-          "text-font": font_regular,
+          "text-font": regular,
           "text-size": fontsize,
         },
         paint: { "text-color": "magenta" },
@@ -3287,7 +3287,7 @@ export default function style({
             ["get", "OBJNAM"],
           ],
           "text-size": fontsize,
-          "text-font": font_regular_semibold,
+          "text-font": semibold,
           "text-allow-overlap": true,
           "text-ignore-placement": true,
         },
@@ -3301,7 +3301,7 @@ export default function style({
         layout: {
           "text-field": ["get", "OBJNAM"],
           "text-size": fontsize,
-          "text-font": font_regular_semibold,
+          "text-font": semibold,
         },
         paint: { "text-color": "magenta" },
       },
@@ -3320,7 +3320,7 @@ export default function style({
             ["get", "VALACM"],
             ")",
           ],
-          "text-font": font_regular_bold,
+          "text-font": bold,
           "text-size": fontsize,
           "text-allow-overlap": false,
           visibility: "none",
@@ -3346,7 +3346,7 @@ export default function style({
           "text-field": ["coalesce", ["get", "VERCSA"], ["get", "VERCLR"]],
           "text-size": fontsize2,
           "symbol-placement": "point",
-          "text-font": font_regular_bold,
+          "text-font": bold,
           visibility: "visible",
           "text-allow-overlap": true,
           "text-ignore-placement": true,
@@ -3376,7 +3376,7 @@ export default function style({
           "text-field": ["coalesce", ["get", "VERCSA"], ["get", "VERCLR"]],
           "text-size": fontsize2,
           "symbol-placement": "line-center",
-          "text-font": font_regular_bold,
+          "text-font": bold,
           "text-allow-overlap": true,
           "text-ignore-placement": true,
         },
@@ -3405,7 +3405,7 @@ export default function style({
           "text-field": ["coalesce", ["get", "VERCSA"], ["get", "VERCLR"]],
           "text-size": fontsize2,
           "symbol-placement": "line-center",
-          "text-font": font_regular_bold,
+          "text-font": bold,
           "text-allow-overlap": true,
           "text-ignore-placement": true,
         },
@@ -3422,7 +3422,7 @@ export default function style({
         "source-layer": "LAKARE",
         layout: {
           "text-field": ["coalesce", ["get", "NOBJNM"], ["get", "OBJNAM"]],
-          "text-font": font_regular,
+          "text-font": regular,
           "text-size": fontsize,
         },
       },
@@ -3432,7 +3432,7 @@ export default function style({
         source: "s57",
         "source-layer": "PRDARE",
         layout: {
-          "text-font": font_regular,
+          "text-font": regular,
           "text-size": fontsize,
           "text-field": ["coalesce", ["get", "NOBJNM"], ["get", "OBJNAM"]],
         },
@@ -3444,7 +3444,7 @@ export default function style({
         source: "s57",
         "source-layer": "BUAARE",
         layout: {
-          "text-font": font_regular,
+          "text-font": regular,
           "text-size": fontsize,
           "text-field": ["coalesce", ["get", "NOBJNM"], ["get", "OBJNAM"]],
           "text-variable-anchor": ["top", "left", "right", "bottom"],
@@ -3458,7 +3458,7 @@ export default function style({
         source: "s57",
         "source-layer": "LNDELV",
         layout: {
-          "text-font": font_regular,
+          "text-font": regular,
           "text-size": fontsize,
           "text-field": ["get", "ELEVAT"],
         },
@@ -3471,7 +3471,7 @@ export default function style({
         "source-layer": "HULKES",
         layout: {
           "text-field": ["coalesce", ["get", "NOBJNM"], ["get", "OBJNAM"]],
-          "text-font": font_regular,
+          "text-font": regular,
           "text-size": fontsize,
           "text-variable-anchor": ["center", "left", "right", "top", "bottom"],
         },
@@ -3483,7 +3483,7 @@ export default function style({
         source: "s57",
         "source-layer": "SLCONS",
         layout: {
-          "text-font": font_regular,
+          "text-font": regular,
           "text-size": fontsize,
           "text-field": ["coalesce", ["get", "NOBJNM"], ["get", "OBJNAM"]],
           "symbol-placement": "line",
@@ -3499,7 +3499,7 @@ export default function style({
         "source-layer": "PONTON",
         layout: {
           "text-field": ["coalesce", ["get", "NOBJNM"], ["get", "OBJNAM"]],
-          "text-font": font_regular,
+          "text-font": regular,
           "text-size": fontsize,
           "text-variable-anchor": ["center", "left", "right", "top", "bottom"],
         },
@@ -3512,7 +3512,7 @@ export default function style({
         "source-layer": "DRYDOC",
         layout: {
           "text-field": ["coalesce", ["get", "NOBJNM"], ["get", "OBJNAM"]],
-          "text-font": font_regular,
+          "text-font": regular,
           "text-size": fontsize,
         },
       },
@@ -3523,7 +3523,7 @@ export default function style({
         "source-layer": "FLODOC",
         layout: {
           "text-field": ["coalesce", ["get", "NOBJNM"], ["get", "OBJNAM"]],
-          "text-font": font_regular,
+          "text-font": regular,
           "text-size": fontsize,
         },
       },
@@ -3535,7 +3535,7 @@ export default function style({
         filter: ["!=", ["geometry-type"], "LineString"],
         layout: {
           "text-field": ["coalesce", ["get", "NOBJNM"], ["get", "OBJNAM"]],
-          "text-font": font_regular,
+          "text-font": regular,
           "text-size": fontsize,
           "symbol-placement": "point",
           "text-anchor": "bottom",
@@ -3549,7 +3549,7 @@ export default function style({
         filter: ["==", ["geometry-type"], "LineString"],
         layout: {
           "text-field": ["coalesce", ["get", "NOBJNM"], ["get", "OBJNAM"]],
-          "text-font": font_regular,
+          "text-font": regular,
           "text-size": fontsize,
           "symbol-placement": "line-center",
           "text-anchor": "bottom",
@@ -3565,7 +3565,7 @@ export default function style({
           "text-justify": "auto",
           "text-variable-anchor": ["left", "right", "bottom", "top"],
           "text-size": fontsize,
-          "text-font": font_regular_italic,
+          "text-font": italic,
           "symbol-placement": "point",
           "text-radial-offset": 1,
         },
@@ -3581,7 +3581,7 @@ export default function style({
           "text-justify": "auto",
           "text-variable-anchor": ["left", "right", "bottom", "top"],
           "text-size": fontsize,
-          "text-font": font_regular_italic,
+          "text-font": italic,
           "symbol-placement": "point",
           "text-radial-offset": 1,
         },
@@ -3602,7 +3602,7 @@ export default function style({
         ],
         layout: {
           "text-field": ["get", "VALDCO"],
-          "text-font": font_regular,
+          "text-font": regular,
           "text-size": fontsize,
           "text-anchor": "center",
           "symbol-placement": "line",
@@ -3623,7 +3623,7 @@ export default function style({
         filter: ["all", ["has", "DRVAL1"]],
         layout: {
           "text-field": ["concat", ["get", "DRVAL1"], "m"],
-          "text-font": font_regular,
+          "text-font": regular,
           "text-size": fontsize,
           "text-allow-overlap": true,
         },
@@ -3636,7 +3636,7 @@ export default function style({
         "source-layer": "FSHFAC",
         layout: {
           "text-field": ["coalesce", ["get", "NOBJNM"], ["get", "OBJNAM"]],
-          "text-font": font_regular,
+          "text-font": regular,
           "text-size": fontsize,
           "symbol-placement": "line-center",
           "text-anchor": "bottom",
@@ -3651,7 +3651,7 @@ export default function style({
         layout: {
           "symbol-placement": "line",
           "text-field": ["concat", ["get", "OBJNAM"], " ", ["get", "COMCHA"]],
-          "text-font": font_regular,
+          "text-font": regular,
           "text-size": fontsize,
           "text-anchor": "center",
           "symbol-spacing": 500,
@@ -3667,7 +3667,7 @@ export default function style({
         layout: {
           "symbol-placement": "line",
           "text-field": ["coalesce", ["get", "OBJNAM"], ["get", "INFORM"]],
-          "text-font": font_regular,
+          "text-font": regular,
           "text-size": fontsize,
           "text-anchor": "bottom",
         },
@@ -3681,7 +3681,7 @@ export default function style({
         layout: {
           "symbol-placement": "line",
           "text-field": ["coalesce", ["get", "OBJNAM"], ["get", "INFORM"]],
-          "text-font": font_regular,
+          "text-font": regular,
           "text-size": fontsize,
           "text-anchor": "bottom",
         },
@@ -3695,7 +3695,7 @@ export default function style({
         layout: {
           "symbol-placement": "line",
           "text-field": ["concat", ["get", "OBJNAM"], " ", ["get", "ORIENT"]],
-          "text-font": font_regular,
+          "text-font": regular,
           "text-size": fontsize,
           "text-anchor": "bottom",
           "symbol-spacing": 500,
@@ -3709,7 +3709,7 @@ export default function style({
         "source-layer": "RCRTCL",
         layout: {
           "text-field": ["get", "OBJNAM"],
-          "text-font": font_regular,
+          "text-font": regular,
           "text-size": fontsize,
           "symbol-placement": "line-center",
           "text-anchor": "bottom",
@@ -3723,7 +3723,7 @@ export default function style({
         "source-layer": "NAVLNE",
         layout: {
           "text-field": ["get", "ORIENT"],
-          "text-font": font_regular,
+          "text-font": regular,
           "text-size": fontsize,
           "text-allow-overlap": true,
           "symbol-placement": "line-center",
@@ -3744,7 +3744,7 @@ export default function style({
         "source-layer": "OSPARE",
         layout: {
           "text-field": ["get", "OBJNAM"],
-          "text-font": font_regular,
+          "text-font": regular,
           "text-size": fontsize,
         },
         paint: { "text-color": "gray" },
@@ -3756,7 +3756,7 @@ export default function style({
         "source-layer": "MIPARE",
         layout: {
           "text-field": ["concat", ["get", "OBJNAM"], " ", ["get", "INFORM"]],
-          "text-font": font_regular,
+          "text-font": regular,
           "text-size": fontsize,
           "text-allow-overlap": false,
         },
@@ -3792,7 +3792,7 @@ export default function style({
               ],
             ],
           ],
-          "text-font": font_regular,
+          "text-font": regular,
           "text-size": fontsize,
           "text-allow-overlap": false,
         },
@@ -3828,7 +3828,7 @@ export default function style({
               "",
             ],
           ],
-          "text-font": font_regular,
+          "text-font": regular,
           "text-size": fontsize,
           "icon-image": [
             "let",
@@ -3894,7 +3894,7 @@ export default function style({
         layout: {
           "text-size": fontsize,
           "text-field": ["get", "MORFAC"],
-          "text-font": font_regular_semibold,
+          "text-font": semibold,
           "text-anchor": "bottom-left",
           "text-variable-anchor": ["bottom-left", "bottom-right"],
           "text-justify": "auto",
@@ -3911,7 +3911,7 @@ export default function style({
           visibility: visibility(labels),
           "text-size": fontsize,
           "text-field": ["get", "OBJNAM"],
-          "text-font": font_regular_semibold,
+          "text-font": semibold,
           "text-justify": "auto",
           "text-radial-offset": 1,
           "text-anchor": "bottom-left",
@@ -3926,7 +3926,7 @@ export default function style({
           visibility: visibility(labels),
           "text-size": fontsize,
           "text-field": ["get", "OBJNAM"],
-          "text-font": font_regular_semibold,
+          "text-font": semibold,
           "text-variable-anchor": ["bottom-left", "bottom-right"],
           "text-justify": "auto",
           "text-radial-offset": 1,
@@ -3941,7 +3941,7 @@ export default function style({
           visibility: visibility(labels),
           "text-size": fontsize,
           "text-field": ["get", "OBJNAM"],
-          "text-font": font_regular_semibold,
+          "text-font": semibold,
           "text-variable-anchor": ["bottom-left", "bottom-right"],
           "text-variable-anchor-offset": [
             "bottom-left",
@@ -3972,7 +3972,7 @@ export default function style({
         ],
         layout: {
           visibility: visibility(lights),
-          "text-font": font_regular,
+          "text-font": regular,
           "text-size": [
             "case",
             ["in", 8, ["get", "CATLIT"]],
@@ -4117,7 +4117,7 @@ export default function style({
         filter: ["all", [">=", "JRSDTN", 3]],
         layout: {
           "text-field": ["coalesce", ["get", "NINFOM"], ["get", "INFORM"]],
-          "text-font": font_regular,
+          "text-font": regular,
           "text-size": fontsize,
           "text-allow-overlap": true,
           "text-ignore-placement": true,
@@ -4213,7 +4213,7 @@ export default function style({
           ],
           "text-size": (30 / 12) * fontsize,
           "text-allow-overlap": false,
-          "text-font": font_regular_bold,
+          "text-font": bold,
           "text-ignore-placement": false,
           "icon-ignore-placement": false,
         },
@@ -4233,7 +4233,7 @@ export default function style({
           "text-field": "{CATREA}.{RESTRN}",
           "text-allow-overlap": true,
           "text-ignore-placement": true,
-          "text-font": font_regular_semibold,
+          "text-font": semibold,
           "text-justify": "auto",
           "text-anchor": "bottom",
           visibility: "none",
@@ -4254,7 +4254,7 @@ export default function style({
           "text-field": "freenauticalchart.net",
           "text-allow-overlap": true,
           "text-ignore-placement": true,
-          "text-font": font_regular,
+          "text-font": regular,
           "text-size": fontsize,
         },
         paint: { "text-opacity": 0.5, "text-color": "blue" },
