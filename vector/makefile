@@ -66,7 +66,7 @@ public/%.json: style-cli.mjs style.mjs data/styles/%.json
 	lon="$${BASH_REMATCH[1]}" && lat="$${BASH_REMATCH[2]}"; \
 	[[ ! -v lat ]] || LL="center=[$$lon,$$lat]"; \
 	if [[ "$@" == *fnc* || "$@" == *bsh* ]]; then O="topmarks=true"; fi; \
-	node $< name="$$N" attribution="$$N $(TODAY)" osm=false $$LL tileurl="pmtiles://$(BASE)/$$N.pmtiles" sprite="$(BASE)/icons" glyphs="$(BASE)/fonts/{fontstack}/{range}.pbf" $$O > $@
+	node $< name="$$N" attribution="$$N $(TODAY)" osm=true $$LL tileurl="pmtiles://$(BASE)/$$N.pmtiles" sprite="$(BASE)/icons" glyphs="$(BASE)/fonts/{fontstack}/{range}.pbf" $$O > $@
 	gl-style-validate $@
 
 sprites:
