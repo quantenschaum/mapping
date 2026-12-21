@@ -38,7 +38,7 @@ tunnel:
 
 OSM=visible
 
-.PRECIOUS: data/styles/%.json
+.PRECIOUS: data/styles/%.json public/%.json
 
 data/styles/%.json: style-cli.mjs style.mjs
 	mkdir -p data/styles
@@ -48,7 +48,7 @@ data/styles/%.json: style-cli.mjs style.mjs
 	lon="$${BASH_REMATCH[1]}" && lat="$${BASH_REMATCH[2]}"; \
 	[[ ! -v lat ]] || LL="center=[$$lon,$$lat]"; \
 	if [[ "$@" == *fnc* || "$@" == *bsh* ]]; then O="topmarks=true"; fi; \
-	node $< name="$$N" attribution="$$N $(TODAY)" osm=true $$LL tileurl="mbtiles://{$$N}" $$O > $@
+	node $< name="$$N" attribution="$$N $(TODAY)" osm=$(OSM) $$LL tileurl="mbtiles://{$$N}" $$O > $@
 	gl-style-validate $@
 
 BASE=http://localhost:5173
@@ -61,7 +61,7 @@ public/%.json: style-cli.mjs style.mjs data/styles/%.json
 	lon="$${BASH_REMATCH[1]}" && lat="$${BASH_REMATCH[2]}"; \
 	[[ ! -v lat ]] || LL="center=[$$lon,$$lat]"; \
 	if [[ "$@" == *fnc* || "$@" == *bsh* ]]; then O="topmarks=true"; fi; \
-	node $< name="$$N" attribution="$$N $(TODAY)" osm=true $$LL tileurl="pmtiles://$(BASE)/$$N.pmtiles" sprite="$(BASE)/icons" glyphs="$(BASE)/fonts/{fontstack}/{range}.pbf" $$O > $@
+	node $< name="$$N" attribution="$$N $(TODAY)" osm=$(OSM) $$LL tileurl="pmtiles://$(BASE)/$$N.pmtiles" sprite="$(BASE)/icons" glyphs="$(BASE)/fonts/{fontstack}/{range}.pbf" $$O > $@
 	gl-style-validate $@
 
 sprites:
@@ -328,7 +328,7 @@ seed@2x.yaml: seed.yaml
 	sed -E 's/(fnc-[a-z]+)/\1@2x/g' $< >$@
 
 seed: seed$(R).yaml mapproxy$(R).yaml
-	make -B styles OSM=none
+	make -B styles OSM=false
 	mkdir -p cache_data && touch cache_data/.nobackup
 	docker compose up -d
 	sleep 3
