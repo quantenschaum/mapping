@@ -39,6 +39,7 @@ tunnel:
 OSM=visible
 
 .PRECIOUS: data/styles/%.json
+.PHONY: styles
 
 data/styles/%.json: style-cli.mjs style.mjs
 	mkdir -p data/styles
@@ -52,11 +53,6 @@ data/styles/%.json: style-cli.mjs style.mjs
 	gl-style-validate $@
 
 BASE=http://localhost:5173
-
-# public/%.json: data/styles/%.json
-# 	mkdir -p public
-# 	N=$(patsubst public/%.json,%,$@); \
-# 	jq ".name=\"$$N\" | .sources.s57.url=\"pmtiles://$(BASE)/$$N.pmtiles\" | .sources.s57.attribution=\"$$N $(TODAY)\" | .sprite=\"$(BASE)/icons\" | .glyphs=\"$(BASE)/fonts/{fontstack}/{range}.pbf\"" $< > $@
 
 public/%.json: style-cli.mjs style.mjs data/styles/%.json
 	mkdir -p public
