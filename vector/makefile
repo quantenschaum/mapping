@@ -39,7 +39,6 @@ tunnel:
 OSM=visible
 
 .PRECIOUS: data/styles/%.json
-.PHONY: styles
 
 data/styles/%.json: style-cli.mjs style.mjs
 	mkdir -p data/styles
