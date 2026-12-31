@@ -1,5 +1,5 @@
 {"type":"FeatureCollection","features":[
-{"type": "Feature", "properties": {"OBJNAM": "GB", "COLOUR": 3, "uband": 1, "chart": "DE1NO000", "layer": "LITVES", "color": "R", "CATGEO": 1}, "geometry": {"type": "Point", "coordinates": [7.458762, 54.179604]}},
-{"type": "Feature", "properties": {"OBJNAM": "GB", "COLOUR": 3, "uband": 2, "chart": "DE2NO000", "layer": "LITVES", "color": "R", "CATGEO": 1}, "geometry": {"type": "Point", "coordinates": [7.458762, 54.179604]}},
-{"type": "Feature", "properties": {"OBJNAM": "GB", "COLOUR": 3, "uband": 3, "chart": "DE3NO02D", "layer": "LITVES", "color": "R", "CATGEO": 1}, "geometry": {"type": "Point", "coordinates": [7.458762, 54.179604]}}
+{"type": "Feature", "properties": {"CATGEO": 1, "COLOUR": 3, "OBJNAM": "GB", "chart": "DE1NO000", "color": "R", "layer": "LITVES", "uband": 1}, "geometry": {"type": "Point", "coordinates": [7.458762, 54.179604]}},
+{"type": "Feature", "properties": {"CATGEO": 1, "COLOUR": 3, "OBJNAM": "GB", "chart": "DE2NO000", "color": "R", "layer": "LITVES", "uband": 2}, "geometry": {"type": "Point", "coordinates": [7.458762, 54.179604]}},
+{"type": "Feature", "properties": {"CATGEO": 1, "COLOUR": 3, "OBJNAM": "GB", "chart": "DE3NO02D", "color": "R", "layer": "LITVES", "uband": 3}, "geometry": {"type": "Point", "coordinates": [7.458762, 54.179604]}}
 ]}
